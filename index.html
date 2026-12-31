@@ -698,7 +698,7 @@ function imgSrc(cod) {
     if (v.startsWith('imagens/')) return v + '?_v=' + IMG_VER;
     if (v.length > 10) return 'https://drive.google.com/thumbnail?id=' + v + '&sz=w600';
   }
-  return 'imagens/' + k + '.jpg?_v=' + IMG_VER;
+  return 'https://vendas.galpaodoaco.com/api/fotos/' + k + '.jpg'; // foto do site galpaodoaco.com, mesmo codigo
 }
 
 // URLs dos dados — busca do GitHub raw para nao consumir Edge Requests do Vercel.
@@ -804,7 +804,7 @@ function prodCard(p) {
     <div class="pc">
       <div class="pc-img-wrap">
         <img src="${esc(src)}" alt="${esc(desc)}"
-             onerror="this.src='imagens/${esc(String(cod))}.png?_v='+IMG_VER;this.onerror=function(){this.style.display='none';this.nextElementSibling.style.display='flex'}">
+             onerror="this.onerror=function(){this.onerror=function(){this.style.display='none';this.nextElementSibling.style.display='flex'};this.src='imagens/${esc(String(cod))}.png?_v='+IMG_VER};this.src='imagens/${esc(String(cod))}.jpg?_v='+IMG_VER">
         <div class="pc-ph" style="display:none">
           <div class="pc-ph-letter">${esc(letter)}</div>
           <div class="pc-ph-code">Cód. ${esc(String(cod))}</div>
